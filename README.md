@@ -6,6 +6,7 @@ Overview--
 
  The project focuses on implementing user authentication, role-based access control, voting functionality, and secure management of voting activities.
 
+
 Project Status: Under Development.
 
 
