@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Voting System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}" aria-label="Secure Voting System home">
+            <span class="brand-mark">&#10003;</span>
+            <span>SecureVote</span>
+        </a>
+        <nav class="nav-actions" aria-label="Main navigation">
+            <a class="nav-link" href="{% url 'login' %}">Login</a>
+            <a class="nav-button" href="{% url 'register' %}">Register</a>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <section>
+            <p class="hero-kicker">Trusted digital elections</p>
+            <h1>Your vote.<br>Secure. Private. Counted.</h1>
+            <p class="hero-copy">
+                Participate in a protected online voting experience built around
+                authentication, access control, and voter confidence.
+            </p>
+            <div class="hero-actions">
+                {% if user.is_authenticated %}
+                    <a class="primary-button" href="{% url 'dashboard' %}">Open Dashboard</a>
+                {% else %}
+                    <a class="primary-button" href="{% url 'login' %}">Sign in to vote</a>
+                {% endif %}
+                <a class="secondary-button" href="{% url 'register' %}">Create account</a>
+            </div>
+        </section>
+
+        <aside class="security-card" aria-label="Security features">
+            <div class="shield" aria-hidden="true">&#128274;</div>
+            <h2>Security first</h2>
+            <p>Protected sessions and role-based access help keep every election secure and reliable.</p>
+        </aside>
+    </main>
+</body>
+</html>

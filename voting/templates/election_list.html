@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <title>Elections</title>
+</head>
+
+<body>
+
+<h1>Available Elections</h1>
+
+{% if elections %}
+
+```
+{% for election in elections %}
+
+    <div>
+
+        <h2>{{ election.title }}</h2>
+
+        <p>{{ election.description }}</p>
+
+        <p>
+            Start:
+            {{ election.start_date }}
+        </p>
+
+        <p>
+            End:
+            {{ election.end_date }}
+        </p>
+
+        <p>
+            Created by:
+            {{ election.created_by.username }}
+        </p>
+
+    </div>
+
+    <hr>
+
+{% endfor %}
+```
+
+{% else %}
+
+```
+<p>No elections available.</p>
+```
+
+{% endif %}
+
+</body>
+
+</html>

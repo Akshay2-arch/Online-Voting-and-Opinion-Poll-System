@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Secure Voting System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark">&#10003;</span>
+            <span>SecureVote</span>
+        </a>
+        <nav class="nav-actions" aria-label="Main navigation">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        <section class="auth-card">
+            <div class="card-icon" aria-hidden="true">&#128100;</div>
+            <h1>Create an account</h1>
+            <p class="auth-subtitle">Register to join secure elections and cast your vote.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Register</button>
+            </form>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="{% url 'login' %}">Login here</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<h1>Welcome, {{ user.username }}</h1>
+
+<p>You are successfully logged in.</p>
+
+<p>Your role: {{ user.profile.role }}</p>
+
+<a href="{% url 'logout' %}">Logout</a>
+
+<a href="{% url 'vote' %}">
+    <button>Vote Now</button>
+</a>

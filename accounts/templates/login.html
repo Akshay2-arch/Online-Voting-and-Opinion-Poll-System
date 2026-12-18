@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Secure Voting System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark">&#10003;</span>
+            <span>SecureVote</span>
+        </a>
+        <nav class="nav-actions" aria-label="Main navigation">
+            <a class="nav-link" href="{% url 'home' %}">Home</a>
+        </nav>
+    </header>
+
+    <main class="auth-page">
+        {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <section class="auth-card">
+            <div class="card-icon" aria-hidden="true">&#128274;</div>
+            <h1>Welcome back</h1>
+            <p class="auth-subtitle">Sign in to access your secure voting dashboard.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="auth-footer">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create one</a>
+            </p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cast Your Vote</title>
+</head>
+
+<body>
+
+<h1>Cast Your Vote</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {% for candidate in candidates %}
+
+        <div>
+            <input
+                type="radio"
+                name="candidate"
+                value="{{ candidate.id }}"
+                required
+            >
+
+            <strong>{{ candidate.name }}</strong>
+
+            {% if candidate.party %}
+                - {{ candidate.party }}
+            {% endif %}
+
+            <p>{{ candidate.description }}</p>
+        </div>
+
+        <hr>
+
+    {% endfor %}
+
+    <button type="submit">Submit Vote</button>
+
+</form>
+
+</body>
+</html>
